@@ -51,6 +51,6 @@ Los datos de los gráficos son de ejemplo y sirven solo para ilustrar.
 
 Funciona en las versiones recientes de Chrome, Edge, Firefox y Safari, en computadora y en celular. Respeta la preferencia del sistema de reducir animaciones.
 
-## Referencia
+## Autora
 
-Hinojosa (2015). Referencia citada en el trabajo sobre el lenguaje Python.
+- **Nombre:** Carmen del Pilar Malqui Florido
