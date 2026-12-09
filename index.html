@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis de datos con Python y Looker Studio</title>
+  <meta name="description" content="Trabajo de investigación sobre análisis de datos: Google Colab, JupyterLab, Visual Studio Code, Python, NumPy, Pandas, Matplotlib, Seaborn y Google Looker Studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar" id="inicio-barra">
+    <a class="brand" href="#inicio">Análisis de datos</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" class="nav" aria-label="Principal">
+      <a href="#unidad-1">Unidad 1</a>
+      <a href="#unidad-2">Unidad 2</a>
+      <a href="#unidad-3">Unidad 3</a>
+      <a href="#unidad-4">Unidad 4</a>
+      <a href="#conclusiones">Conclusiones</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <h1>De los datos crudos a las decisiones</h1>
+        <p class="lead">Trabajo de investigación sobre las herramientas de Python y de visualización que permiten organizar, analizar y comunicar información en la gestión administrativa.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#unidad-1">Empezar por la Unidad 1</a>
+          <a class="btn btn-ghost" href="#conclusiones">Ir a las conclusiones</a>
+        </div>
+      </div>
+
+      <figure class="cell" aria-label="Ejemplo de celda de código en un cuaderno">
+        <div class="cell-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cell-title">cuaderno.ipynb</span>
+        </div>
+        <div class="cell-body">
+          <span class="prompt">In [1]:</span>
+          <pre><code id="heroCode" aria-live="off"></code></pre>
+        </div>
+        <div class="cell-out" id="heroOut" hidden>
+          <span class="prompt out">Out [1]:</span>
+          <pre><code id="heroResult"></code></pre>
+        </div>
+      </figure>
+
+      <ul class="unit-strip" aria-label="Resumen de las cuatro unidades">
+        <li><a href="#unidad-1"><strong>Unidad 1</strong><span>Entornos y Python</span></a></li>
+        <li><a href="#unidad-2"><strong>Unidad 2</strong><span>NumPy y Pandas</span></a></li>
+        <li><a href="#unidad-3"><strong>Unidad 3</strong><span>Matplotlib y Seaborn</span></a></li>
+        <li><a href="#unidad-4"><strong>Unidad 4</strong><span>Estilos y Looker Studio</span></a></li>
+      </ul>
+    </section>
+
+    <!-- UNIDAD 1 -->
+    <section class="unit" id="unidad-1" aria-labelledby="t1">
+      <div class="unit-head">
+        <p class="unit-num">Unidad de aprendizaje 1</p>
+        <h2 id="t1">Entornos de trabajo y lenguaje Python</h2>
+        <p>Tres lugares donde escribir y ejecutar código, y el lenguaje que los une.</p>
+      </div>
+
+      <div class="unit-body">
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Herramientas">
+            <button role="tab" aria-selected="true" aria-controls="p-colab" id="tab-colab">Google Colab</button>
+            <button role="tab" aria-selected="false" aria-controls="p-jupyter" id="tab-jupyter" tabindex="-1">JupyterLab</button>
+            <button role="tab" aria-selected="false" aria-controls="p-vscode" id="tab-vscode" tabindex="-1">Visual Studio Code</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-colab" aria-labelledby="tab-colab">
+            <p>Plataforma gratuita basada en la nube que permite escribir y ejecutar código Python directamente desde el navegador, sin instalar programas en la computadora. Está pensada para el aprendizaje de programación, el análisis de datos, la inteligencia artificial y la ciencia de datos.</p>
+<figure class="shot wide">
+              <img src="images/colab-nube.svg" alt="Ilustración de un cuaderno de Python en la nube accesible desde computadora, tableta y celular, con almacenamiento en Drive" width="640" height="340" loading="lazy">
+              <figcaption>Colab corre en la nube: se abre desde cualquier dispositivo con Internet y se integra con Google Drive.</figcaption>
+            </figure>
+                        <ul class="checks">
+              <li>Acceso desde cualquier dispositivo con conexión a Internet.</li>
+              <li>Entorno listo para programar, sin instalaciones previas.</li>
+              <li>Integración con Google Drive para guardar archivos y proyectos.</li>
+              <li>Ejecución de código Python mediante celdas interactivas.</li>
+              <li>Cuadernos que se pueden compartir y editar en colaboración.</li>
+              <li>Recursos de procesamiento que facilitan proyectos complejos.</li>
+            </ul>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-jupyter" aria-labelledby="tab-jupyter" hidden>
+            <p>Aplicación web de código abierto para crear y gestionar cuadernos interactivos de programación, análisis de datos y documentación de proyectos. Es la evolución del clásico Jupyter Notebook y ofrece un entorno más completo y flexible.</p>
+<figure class="shot wide">
+              <img src="images/jupyterlab.svg" alt="Ilustración de la interfaz de JupyterLab con explorador de archivos, cuaderno con código y terminal en una sola ventana" width="640" height="340" loading="lazy">
+              <figcaption>JupyterLab reúne archivos, cuaderno y terminal en una misma interfaz.</figcaption>
+            </figure>
+                        <ul class="checks">
+              <li>Permite trabajar de forma local en la computadora.</li>
+              <li>Reúne editor de código, terminal y visor de archivos en una sola interfaz.</li>
+              <li>Es compatible con varios lenguajes de programación.</li>
+              <li>Organiza los proyectos en múltiples ventanas y pestañas.</li>
+              <li>Se personaliza ampliamente mediante extensiones.</li>
+            </ul>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-vscode" aria-labelledby="tab-vscode" hidden>
+            <p>Editor de código fuente gratuito desarrollado por Microsoft. Es una de las herramientas más usadas por programadores, científicos de datos, desarrolladores web y profesionales de tecnología por su versatilidad, su facilidad de uso y su compatibilidad con muchos lenguajes.</p>
+            <p>Permite escribir, editar y ejecutar código en Python, Java, JavaScript, C++, PHP, entre otros, y se amplía con extensiones que agregan funciones según las necesidades de cada persona.</p>
+<figure class="shot wide">
+              <img src="images/vscode.svg" alt="Ilustración de Visual Studio Code con explorador de archivos, editor de Python, terminal, extensiones y lenguajes compatibles" width="640" height="340" loading="lazy">
+              <figcaption>Visual Studio Code: editor, terminal y extensiones, para varios lenguajes.</figcaption>
+            </figure>
+                        <div class="chips" aria-label="Lenguajes compatibles">
+              <span>Python</span><span>Java</span><span>JavaScript</span><span>C++</span><span>PHP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="python">
+          <h3>Python</h3>
+          <p class="cite">Según Hinojosa (2015), Python es un lenguaje interpretado, de alto nivel y enfocado principalmente a la legibilidad y a la facilidad de aprendizaje y uso.</p>
+<figure class="shot wide">
+              <img src="images/python-interprete.svg" alt="Esquema: el código pasa al intérprete de Python, que lo ejecuta línea por línea y entrega un resultado" width="640" height="300" loading="lazy">
+              <figcaption>Python es interpretado: lee el código y lo ejecuta línea por línea.</figcaption>
+            </figure>
+                    <dl class="defs">
+            <div>
+              <dt>Lenguaje interpretado</dt>
+              <dd>No hace falta compilar el código a lenguaje máquina antes de ejecutarlo. El intérprete lee el código y lo ejecuta línea por línea.</dd>
+            </div>
+            <div>
+              <dt>De alto nivel</dt>
+              <dd>Está diseñado para que las personas lo entiendan con facilidad, con palabras y estructuras cercanas al lenguaje natural.</dd>
+            </div>
+            <div>
+              <dt>Enfocado en la legibilidad</dt>
+              <dd>Su sintaxis es clara y ordenada, parecida a escribir pseudocódigo.</dd>
+            </div>
+            <div>
+              <dt>Fácil de aprender y usar</dt>
+              <dd>Permite empezar a programar sin una curva de aprendizaje muy pronunciada, incluso a quien se inicia.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIDAD 2 -->
+    <section class="unit alt" id="unidad-2" aria-labelledby="t2">
+      <div class="unit-head">
+        <p class="unit-num">Unidad de aprendizaje 2</p>
+        <h2 id="t2">NumPy, Pandas y manipulación de datos</h2>
+        <p>Las librerías que estructuran y depuran grandes volúmenes de información.</p>
+      </div>
+
+      <div class="unit-body">
+        <div class="two">
+          <article class="card">
+            <h3>Librería NumPy</h3>
+            <p>Está diseñada para la programación numérica y es muy relevante en administración: análisis financiero, proyecciones y manejo de grandes volúmenes de datos. Es rápida y eficiente para procesar datos financieros, optimizar inventarios y analizar tendencias de ventas.</p>
+            <p>En Google Colab ya viene preinstalada. Se importa y se invoca con el prefijo <code>np</code>, un punto y el nombre de la función.</p>
+            <figure class="shot">
+              <img src="images/colab-numpy.png" alt="Celda de Google Colab que importa NumPy como np e imprime su versión, 2.0.2" loading="lazy">
+              <figcaption>Captura de Google Colab: NumPy ya está disponible y muestra su versión.</figcaption>
+            </figure>
+            <div class="code" data-lang="python">
+              <button class="copy" type="button" aria-label="Copiar código">Copiar</button>
+<pre><code>import numpy as np
+
+ventas = np.array([1200, 950, 1430, 1100])
+print(ventas.mean())</code></pre>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Librería Pandas</h3>
+            <p>Es de las más usadas en Python para analizar y manipular datos. Una de sus estructuras principales es la Serie (<em>Series</em>): una estructura unidimensional similar a una lista o a un arreglo de NumPy, con funciones adicionales. Resulta especialmente útil con datos estructurados como tablas y series temporales.</p>
+            <p>En Google Colab también viene preinstalada y se importa con el alias <code>pd</code>.</p>
+            <figure class="shot">
+              <img src="images/colab-pandas.png" alt="Celda de Google Colab que importa Pandas como pd e imprime su versión, 2.2.2" loading="lazy">
+              <figcaption>Captura de Google Colab: Pandas importado y su versión instalada.</figcaption>
+            </figure>
+            <div class="code" data-lang="python">
+              <button class="copy" type="button" aria-label="Copiar código">Copiar</button>
+<pre><code>import pandas as pd
+
+serie = pd.Series([1200, 950, 1430, 1100])
+print(serie.describe())</code></pre>
+            </div>
+          </article>
+        </div>
+
+        <div class="block">
+          <h3>Manipulación de datos con Python</h3>
+          <p>El manejo de datos en CSV y Excel es fundamental para organizar y compartir grandes volúmenes de información estructurada, y facilita el análisis con fines analíticos y empresariales. Python permite importar esos datos de forma rápida y eficiente.</p>
+
+<figure class="shot wide">
+              <img src="images/csv-excel.svg" alt="Esquema: archivos CSV y Excel se cargan con Pandas en una tabla DataFrame que luego se puede filtrar" width="640" height="320" loading="lazy">
+              <figcaption>Los archivos CSV y Excel se cargan con Pandas y quedan como una tabla lista para filtrar.</figcaption>
+            </figure>
+                    <div class="two">
+            <div class="code" data-lang="python">
+              <button class="copy" type="button" aria-label="Copiar código">Copiar</button>
+<pre><code>df = pd.read_csv("ventas.csv")
+df = pd.read_excel("ventas.xlsx")</code></pre>
+            </div>
+            <table class="table">
+              <caption>Formatos comunes</caption>
+              <thead><tr><th scope="col">Formato</th><th scope="col">Descripción</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CSV</th><td>Valores separados por comas, en texto plano.</td></tr>
+                <tr><th scope="row">XLSX</th><td>Formato propietario de Microsoft Excel, con varias hojas y formatos avanzados.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>Filtrado</h3>
+          <p>Es seleccionar el subconjunto de datos que cumple ciertos criterios. En una base de ventas se puede ver solo lo vendido en un período o por un vendedor específico, para enfocarse en la información relevante. Prueba el filtro con estos datos de ejemplo:</p>
+
+          <div class="filter" id="filterDemo">
+            <div class="filter-controls">
+              <label>Vendedor
+                <select id="fVendedor"></select>
+              </label>
+              <label>Mes
+                <select id="fMes"></select>
+              </label>
+            </div>
+            <div class="code small" aria-live="polite">
+<pre><code id="filterCode"></code></pre>
+            </div>
+            <div class="scroll">
+              <table class="table data" id="filterTable">
+                <thead><tr><th scope="col">Vendedor</th><th scope="col">Mes</th><th scope="col">Producto</th><th scope="col" class="num">Ventas (S/)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="count" id="filterCount" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIDAD 3 -->
+    <section class="unit" id="unidad-3" aria-labelledby="t3">
+      <div class="unit-head">
+        <p class="unit-num">Unidad de aprendizaje 3</p>
+        <h2 id="t3">Matplotlib y Seaborn</h2>
+        <p>Gráficos estadísticos para identificar tendencias y relaciones.</p>
+      </div>
+
+      <div class="unit-body">
+        <div class="two">
+          <article class="card">
+            <h3>Librería Matplotlib</h3>
+            <p>Es un paquete visual diseñado para crear gráficos y figuras aptas para publicación, iniciado por John Hunter en 2002. Es compatible con varios <em>backends</em> GUI en todos los sistemas operativos y exporta a formatos comunes como PDF, SVG, JPG, PNG, BMP y GIF.</p>
+            <p>De ella han surgido herramientas adicionales de visualización, como Seaborn. Basta con importarla, sin instalación previa.</p>
+            <figure class="shot">
+              <img src="images/colab-matplotlib.png" alt="Celda de Google Colab que importa matplotlib e imprime su versión, 3.10.0" loading="lazy">
+              <figcaption>Captura de Google Colab: Matplotlib importado sin instalación previa.</figcaption>
+            </figure>
+            <div class="code" data-lang="python">
+              <button class="copy" type="button" aria-label="Copiar código">Copiar</button>
+<pre><code>import matplotlib</code></pre>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Librería Seaborn</h3>
+            <p>Es esencial en la administración de empresas y la analítica de datos por su capacidad de crear visualizaciones estadísticas atractivas y detalladas. Facilita explorar datos complejos con mapas de calor, gráficos de violín y gráficos de distribución.</p>
+            <p>También basta con importarla para usarla.</p>
+            <div class="code" data-lang="python">
+              <button class="copy" type="button" aria-label="Copiar código">Copiar</button>
+<pre><code>import seaborn as sns
+
+print(sns.__version__)</code></pre>
+            </div>
+          </article>
+        </div>
+
+        <div class="block">
+          <h3>Explorador de gráficos de Seaborn</h3>
+          <p>Elige un tipo de gráfico para ver cómo representa los mismos datos de ejemplo.</p>
+
+          <div class="explorer">
+            <div class="ex-list" role="tablist" aria-label="Tipos de gráfico" aria-orientation="vertical" id="exList">
+              <button role="tab" aria-selected="true" data-plot="hist">histplot</button>
+              <button role="tab" aria-selected="false" data-plot="box" tabindex="-1">boxplot</button>
+              <button role="tab" aria-selected="false" data-plot="violin" tabindex="-1">violinplot</button>
+              <button role="tab" aria-selected="false" data-plot="heat" tabindex="-1">heatmap</button>
+              <button role="tab" aria-selected="false" data-plot="pair" tabindex="-1">pairplot</button>
+            </div>
+            <div class="ex-view">
+              <canvas id="plotCanvas" width="640" height="360" role="img" aria-label="Gráfico de ejemplo"></canvas>
+              <h4 id="exTitle"></h4>
+              <p id="exDesc"></p>
+              <div class="code small"><pre><code id="exCode"></code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIDAD 4 -->
+    <section class="unit alt" id="unidad-4" aria-labelledby="t4">
+      <div class="unit-head">
+        <p class="unit-num">Unidad de aprendizaje 4</p>
+        <h2 id="t4">Estilos visuales y Google Looker Studio</h2>
+        <p>Cómo dar una apariencia profesional a los gráficos y llevarlos a informes interactivos.</p>
+      </div>
+
+      <div class="unit-body">
+        <div class="block first">
+          <h3>Estilos visuales (styles)</h3>
+          <p>Un estilo define configuraciones predeterminadas que afectan el color de fondo, el tipo de línea, la cuadrícula, la tipografía y más. Ayuda a mantener una apariencia profesional y homogénea en todos los gráficos. En Matplotlib se activa con <code>plt.style.use('nombre_del_estilo')</code>.</p>
+
+          <div class="styler">
+            <div class="styler-controls">
+              <fieldset>
+                <legend>Estilo</legend>
+                <label><input type="radio" name="estilo" value="default" checked> default</label>
+                <label><input type="radio" name="estilo" value="ggplot"> ggplot</label>
+                <label><input type="radio" name="estilo" value="dark_background"> dark_background</label>
+                <label><input type="radio" name="estilo" value="seaborn-v0_8-whitegrid"> seaborn-v0_8-whitegrid</label>
+              </fieldset>
+              <fieldset>
+                <legend>Color de las barras</legend>
+                <div class="swatches" id="swatches"></div>
+              </fieldset>
+              <label class="switch"><input type="checkbox" id="sLabels" checked> Título, etiquetas y leyenda</label>
+              <label class="range">Tamaño de la figura
+                <input type="range" id="sSize" min="60" max="100" value="100">
+              </label>
+            </div>
+            <div class="styler-view">
+              <canvas id="styleCanvas" width="640" height="340" role="img" aria-label="Gráfico de barras de ventas mensuales con el estilo elegido"></canvas>
+              <div class="code small"><pre><code id="styleCode"></code></pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="three">
+          <article class="card">
+            <h3>Colores y paletas</h3>
+            <p>El color cumple una doble función: distinguir variables y resaltar información clave. En Matplotlib se puede definir de distintas formas.</p>
+          </article>
+          <article class="card">
+            <h3>Etiquetas, títulos y leyendas</h3>
+            <p>Las etiquetas aclaran los ejes y las leyendas identifican cada conjunto de datos.</p>
+          </article>
+          <article class="card">
+            <h3>Tamaño, tipografía y límites</h3>
+            <p>Se puede modificar el tamaño del gráfico, el tipo de letra o los límites de los ejes para mejorar la presentación.</p>
+          </article>
+        </div>
+
+        <div class="block">
+          <h3>Google Looker Studio</h3>
+          <p>Herramienta gratuita de visualización de datos desarrollada por Google. Permite crear informes interactivos y paneles personalizados que combinan datos de diversas fuentes en un único espacio.</p>
+
+<figure class="shot wide">
+              <img src="images/looker-informe.svg" alt="Ilustración de un informe interactivo de ejemplo con indicadores, gráfico de barras, circular, línea de tendencia y filtros" width="640" height="360" loading="lazy">
+              <figcaption>Ejemplo ilustrativo de un informe de Looker Studio: indicadores, gráficos y filtros en un solo panel.</figcaption>
+            </figure>
+                    <h4>Configuración de fuentes de datos</h4>
+          <p>Una fuente de datos es el vínculo entre Looker Studio y el lugar donde están los datos originales. Actúa como un puente que conecta la herramienta con el archivo que contiene los datos reales.</p>
+
+          <figure class="bridge" aria-label="Esquema: orígenes de datos, fuente de datos y informe">
+            <ul class="b-col" aria-label="Orígenes de datos">
+              <li>Google Sheets</li>
+              <li>Excel</li>
+              <li>BigQuery</li>
+              <li>Bases de datos</li>
+            </ul>
+            <div class="b-link" aria-hidden="true"><span></span></div>
+            <div class="b-mid"><strong>Fuente de datos</strong><span>el puente</span></div>
+            <div class="b-link" aria-hidden="true"><span></span></div>
+            <div class="b-end"><strong>Looker Studio</strong><span>informes y paneles interactivos</span></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSIONES -->
+    <section class="unit concl" id="conclusiones" aria-labelledby="t5">
+      <div class="unit-head">
+        <p class="unit-num">Cierre</p>
+        <h2 id="t5">Conclusiones</h2>
+      </div>
+      <div class="unit-body">
+        <p class="big">En conjunto, las cuatro unidades establecen un flujo de trabajo completo para aplicar los datos de manera eficiente en la parte administrativa.</p>
+
+        <ol class="flow">
+          <li><strong>Entornos y Python</strong><span>Google Colab, JupyterLab y Visual Studio Code, junto con la sintaxis accesible de Python.</span></li>
+          <li><strong>Estructurar y depurar</strong><span>NumPy y Pandas organizan grandes volúmenes de información.</span></li>
+          <li><strong>Explorar</strong><span>Matplotlib y Seaborn identifican tendencias y relaciones con gráficos estadísticos.</span></li>
+          <li><strong>Comunicar</strong><span>Google Looker Studio traduce los hallazgos en informes visuales interactivos y estandarizados que respaldan las decisiones estratégicas.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Trabajo de investigación: Análisis de datos.</p>
+    <p>Referencia: Hinojosa (2015), sobre el lenguaje Python.</p>
+    <a href="#inicio">Volver al inicio</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
